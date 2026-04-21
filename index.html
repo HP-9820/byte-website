@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byte — Beyond Education</title>
+  <meta name="description"
+    content="AI-powered student insights, academic evaluation, and school intelligence — all in one platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #161616;
+      --bg4: #1c1c1c;
+      --border: #222;
+      --border2: #2a2a2a;
+      --text: #f0f0f0;
+      --muted: #888;
+      --subtle: #555;
+      --accent: #7c6fef;
+      --accent2: #a89cf5;
+      --accent-bg: rgba(124, 111, 239, 0.08);
+      --accent-border: rgba(124, 111, 239, 0.25);
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 2rem
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none
+    }
+
+    .logo span {
+      color: var(--accent)
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s
+    }
+
+    nav a:hover {
+      color: var(--text)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center
+    }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #fff !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: opacity 0.2s !important
+    }
+
+    .nav-cta:hover {
+      opacity: 0.85 !important
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(124, 111, 239, 0.12) 0%, transparent 70%);
+      border-radius: 50%
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--accent2);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 2rem
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      min-width: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 1.5rem
+    }
+
+    h1 .dim {
+      color: var(--subtle)
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      font-weight: 400
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 0.925rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+      color: #fff
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.925rem;
+      font-weight: 400;
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--subtle)
+    }
+
+    .trust {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--subtle);
+      letter-spacing: 0.05em;
+      text-transform: uppercase
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border)
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem
+    }
+
+    section {
+      padding: 6rem 0
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1rem
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1.15
+    }
+
+    .section-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 1.5rem 0
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem
+    }
+
+    .about-quote {
+      font-size: 1.1rem;
+      color: var(--accent2);
+      font-weight: 500;
+      border-left: 2px solid var(--accent);
+      padding-left: 1.25rem;
+      margin: 2rem 0;
+      font-style: italic
+    }
+
+    .highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s
+    }
+
+    .highlight-item:hover {
+      border-color: var(--accent-border)
+    }
+
+    .hi-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .hi-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.8
+    }
+
+    .hi-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 0.2rem
+    }
+
+    .hi-desc {
+      font-size: 0.8rem;
+      color: var(--muted)
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem
+    }
+
+    .card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.25s
+    }
+
+    .card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-3px)
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem
+    }
+
+    .card-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.6
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.72rem;
+      color: var(--accent2);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 500
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem
+    }
+
+    .why-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s
+    }
+
+    .why-item:hover {
+      border-color: var(--accent-border)
+    }
+
+    .why-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+      line-height: 1
+    }
+
+    .why-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      line-height: 1.5
+    }
+
+    .cta-banner {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .cta-banner-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(124, 111, 239, 0.1) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      margin-top: 4rem;
+      align-items: start
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2rem
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted)
+    }
+
+    .contact-detail svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.8;
+      min-width: 16px
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg4);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent)
+    }
+
+    .form-group textarea {
+      min-height: 120px
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--subtle)
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--subtle)
+    }
+
+    @media(max-width:768px) {
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero-stats {
+        gap: 2rem
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none
+      }
+
+      .cta-banner {
+        padding: 3rem 1.5rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">byte<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="services.html">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Book a Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+    </div>
+    <div class="wrap hero-content">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> AI-Powered School Intelligence</div>
+      <h1>Beyond<br><span class="dim">Education.</span></h1>
+      <p class="hero-sub">AI-powered student insights, academic evaluation, and school intelligence — all in one
+        platform.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          Book a Demo
+        </a>
+        <a href="#about" class="btn-ghost">Learn More</a>
+      </div>
+      <p class="trust">Designed for modern schools</p>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">3x</div>
+          <div class="stat-label">Faster Evaluations</div>
+        </div>
+        <div>
+          <div class="stat-num">360°</div>
+          <div class="stat-label">Student View</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">AI-Powered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="section-label">About</div>
+      <h2>What is Byte?</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Byte helps schools move beyond marks. Using AI, we evaluate students across academics, skills, and behavior
+            — providing clear, actionable insights to improve learning outcomes.</p>
+          <div class="about-quote">"Because marks alone don't define a student."</div>
+          <p>Our platform brings together evaluation, reporting, and school management into a single intelligent system
+            built for the educators of tomorrow.</p>
+        </div>
+        <div class="highlights">
+          <div class="highlight-item">
+            <div class="hi-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M6 20v-2a6 6 0 0 1 12 0v2" />
+              </svg></div>
+            <div>
+              <div class="hi-title">Holistic student understanding</div>
+              <div class="hi-desc">Evaluate academics, skills, and behavior in one unified profile.</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="hi-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg></div>
+            <div>
+              <div class="hi-title">AI-powered evaluation</div>
+              <div class="hi-desc">Machine learning models trained on educational data for accurate insights.</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="hi-icon"><svg viewBox="0 0 24 24">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg></div>
+            <div>
+              <div class="hi-title">Actionable insights for educators</div>
+              <div class="hi-desc">Reports teachers can act on immediately to improve outcomes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-label">Services</div>
+      <h2>What Byte Offers</h2>
+      <div class="section-divider"></div>
+      <div class="services-grid">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14,2 14,8 20,8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg></div>
+          <h3>Student Intelligence Report</h3>
+          <p>A comprehensive report analyzing each student's skills, strengths, and talents beyond traditional marks.
+          </p>
+          <span class="card-tag">Holistic Profiles →</span>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24">
+              <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+            </svg></div>
+          <h3>AI Academic Insights Report</h3>
+          <p>Automatically analyzes student performance and generates detailed reports highlighting strengths,
+            weaknesses, and areas for improvement.</p>
+          <span class="card-tag">Smart Analytics →</span>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18" />
+              <path d="M9 21V9" />
+            </svg></div>
+          <h3>Smart School Tracker</h3>
+          <p>Manage student records, complaints, and internal tracking with a centralized, AI-assisted system for school
+            administrators.</p>
+          <span class="card-tag">Operations Hub →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="section-label">Why Byte</div>
+      <h2>Built for Future-Ready Schools</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-text">Understand students beyond marks</div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-text">Save teacher time with automation</div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-text">Data-driven decisions at scale</div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-text">Personalized student insights</div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">05</div>
+          <div class="why-text">Built for future-ready schools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-banner">
+        <div class="cta-banner-glow"></div>
+        <div class="section-label" style="position:relative">Get Started</div>
+        <h2 style="position:relative;margin-bottom:1rem">Bring AI into your school.</h2>
+        <p style="position:relative;color:var(--muted);font-size:1.05rem;max-width:480px;margin:0 auto 2.5rem">See how
+          Byte can transform student evaluation and school operations.</p>
+        <div style="position:relative"><a href="#contact" class="btn-primary"
+            style="font-size:1rem;padding:0.85rem 2.5rem">Book a Demo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-label">Contact</div>
+          <h2>Let's connect.</h2>
+          <div class="section-divider"></div>
+          <p>Ready to bring Byte to your school? Reach out and our team will get back to you within 24 hours.</p>
+          <div class="contact-detail"><svg viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg> <a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+              data-cfemail="2149444d4d4e61435855444445540f484f">[email&#160;protected]</a></div>
+          <div class="contact-detail"><svg viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg> Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="form-group"><label>Name</label><input type="text" placeholder="Your full name" /></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="you@school.edu" /></div>
+          <div class="form-group"><label>Message</label><textarea
+              placeholder="Tell us about your school and what you're looking for..."></textarea></div>
+          <button class="btn-primary" style="width:100%;justify-content:center;font-size:0.95rem"
+            onclick="alert('Thanks! We will get back to you within 24 hours.')">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="#" class="logo">byte<span>.</span> <span
+          style="color:var(--subtle);font-weight:300;font-size:0.85rem">Beyond Education</span></a>
+      <p>© 2025 Byte. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : ''; });
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.card,.highlight-item,.why-item').forEach(el => {
+      el.style.opacity = '0'; el.style.transform = 'translateY(18px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.25s';
+      observer.observe(el);
+    });
+  </script>
+</body>
+
+</html>
